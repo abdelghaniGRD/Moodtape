@@ -125,6 +125,10 @@ select playlists.nom, count(morceaux.id) from playlists
 left join morceaux on playlists.id=morceaux.playlist_id 
 group by playlists.id;
 
-
-
 -- En tant que membre de l'équipe, je veux voir les playlists d'au moins 5 morceaux.
+
+select playlists.nom,count(morceaux.id) as music_count 
+from playlists 
+left join morceaux on playlists.id=morceaux.playlist_id 
+group by playlists.id 
+having music_count>=5;
